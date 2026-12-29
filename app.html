@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asadbek Husanboyev | Frontend Dasturchi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        darkbg: '#050811',
+                        neon: {
+                            cyan: '#38bdf8',
+                            blue: '#3b82f6',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle animations and glowing accents */
+        .glow-text {
+            text-shadow: 0 0 28px rgba(56, 189, 248, 0.5);
+        }
+        .dark .card-glass {
+            background: rgba(11, 17, 32, 0.78);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(56, 189, 248, 0.16);
+        }
+        .card-glass {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(15, 23, 42, 0.08);
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float {
+            animation: float 5s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-[#050811] dark:text-slate-100 transition-colors duration-300 font-sans antialiased selection:bg-[#38bdf8]/30 selection:text-[#38bdf8]">
+
+    <!-- Background Decorative Gradients -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div class="absolute -top-40 -right-40 w-96 h-96 bg-cyan-500/15 dark:bg-cyan-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/3 -left-40 w-96 h-96 bg-blue-600/15 dark:bg-blue-600/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="fixed top-0 left-0 right-0 z-50 card-glass border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-300">
+        <nav class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#bosh-sahifa" class="font-heading text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white flex items-center gap-1">
+                Asadbek<span class="text-cyan-500">.</span>
+            </a>
+
+            <!-- Desktop Links -->
+            <ul class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
+                <li><a href="#bosh-sahifa" class="hover:text-cyan-500 transition-colors">Bosh sahifa</a></li>
+                <li><a href="#men-haqimda" class="hover:text-cyan-500 transition-colors">Men haqimda</a></li>
+                <li><a href="#konikmalar" class="hover:text-cyan-500 transition-colors">Ko'nikmalar</a></li>
+                <li><a href="#loyihalar" class="hover:text-cyan-500 transition-colors">Loyihalar</a></li>
+                <li><a href="#boglanish" class="hover:text-cyan-500 transition-colors">Bog'lanish</a></li>
+            </ul>
+
+            <!-- Right Controls: Theme Toggle & Mobile Menu Button -->
+            <div class="flex items-center gap-3">
+                <button id="theme-toggle" aria-label="Mavzuni almashtirish" class="p-2.5 rounded-xl bg-slate-200/70 dark:bg-slate-800/80 text-slate-700 dark:text-cyan-400 hover:bg-slate-300/70 dark:hover:bg-slate-700 transition-all active:scale-95">
+                    <i id="theme-icon" class="fa-solid fa-sun text-lg"></i>
+                </button>
+                <button id="mobile-menu-btn" aria-label="Menyuni ochish" class="md:hidden p-2.5 rounded-xl bg-slate-200/70 dark:bg-slate-800/80 text-slate-700 dark:text-slate-200 hover:bg-slate-300/70 dark:hover:bg-slate-700 transition-all">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden px-4 pb-5 pt-2 border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 backdrop-blur-lg">
+            <ul class="flex flex-col gap-3 text-base font-medium text-slate-700 dark:text-slate-200">
+                <li><a href="#bosh-sahifa" class="mobile-link block py-2 px-3 rounded-lg hover:bg-cyan-500/10 hover:text-cyan-500">Bosh sahifa</a></li>
+                <li><a href="#men-haqimda" class="mobile-link block py-2 px-3 rounded-lg hover:bg-cyan-500/10 hover:text-cyan-500">Men haqimda</a></li>
+                <li><a href="#konikmalar" class="mobile-link block py-2 px-3 rounded-lg hover:bg-cyan-500/10 hover:text-cyan-500">Ko'nikmalar</a></li>
+                <li><a href="#loyihalar" class="mobile-link block py-2 px-3 rounded-lg hover:bg-cyan-500/10 hover:text-cyan-500">Loyihalar</a></li>
+                <li><a href="#boglanish" class="mobile-link block py-2 px-3 rounded-lg hover:bg-cyan-500/10 hover:text-cyan-500">Bog'lanish</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="bosh-sahifa" class="min-h-screen pt-28 pb-16 px-4 sm:px-6 flex items-center">
+            <div class="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Text -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#38bdf8]/10 border border-[#38bdf8]/25 text-sky-600 dark:text-[#38bdf8] text-sm font-medium">
+                        <span class="w-2 h-2 rounded-full bg-[#38bdf8] animate-pulse"></span>
+                        Salom, men
+                    </div>
+                    <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight text-slate-900 dark:text-white">
+                        Asadbek <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#38bdf8] to-blue-500 glow-text">Husanboyev</span>
+                    </h1>
+                    <h2 class="text-xl sm:text-2xl font-semibold text-slate-700 dark:text-slate-300">
+                        13 yoshli Frontend dasturchi &amp; Ijodkor
+                    </h2>
+                    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Zamonaviy, tezkor va chiroyli veb-saytlar yaratishga qiziqaman. HTML, CSS va JavaScript yordamida g'oyalarni real interaktiv loyihalarga aylantiraman.
+                    </p>
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-600 dark:text-emerald-400 text-sm font-semibold">
+                            <i class="fa-solid fa-keyboard"></i>
+                            342 WPM Typing Rekordi
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-1">
+                        <a href="#loyihalar" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#38bdf8] to-blue-600 text-white font-semibold shadow-lg shadow-[#38bdf8]/25 hover:shadow-[#38bdf8]/40 hover:-translate-y-0.5 transition-all">
+                            <i class="fa-solid fa-rocket mr-2"></i>Loyihalarim
+                        </a>
+                        <a href="#boglanish" class="px-7 py-3.5 rounded-xl bg-slate-200/80 dark:bg-slate-800/80 text-slate-900 dark:text-white font-semibold border border-slate-300 dark:border-slate-700 hover:border-[#38bdf8]/50 hover:-translate-y-0.5 transition-all">
+                            <i class="fa-regular fa-paper-plane mr-2"></i>Bog'lanish
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Profile Image Card with Upload Button -->
+                <div class="lg:col-span-5 flex flex-col items-center">
+                    <div class="relative group w-72 h-80 sm:w-80 sm:h-96 animate-float">
+                        <!-- Neon Backlight Glow -->
+                        <div class="absolute -inset-1.5 rounded-3xl bg-gradient-to-tr from-[#38bdf8]/40 via-blue-500/30 to-cyan-400/20 blur-xl opacity-75 group-hover:opacity-100 transition duration-500"></div>
+                        
+                        <!-- Main Frame -->
+                        <div class="relative w-full h-full rounded-3xl card-glass p-2 shadow-2xl overflow-hidden border border-[#38bdf8]/30">
+                            <div class="w-full h-full rounded-2xl overflow-hidden bg-slate-200 dark:bg-[#0b1120] relative flex items-center justify-center">
+                                <!-- Default Avatar / Uploaded Photo -->
+                                <img id="profile-preview" src="https://placehold.co/400x480/0b1120/38bdf8?text=Asadbek+H." alt="Asadbek Husanboyev" onerror="this.src='https://placehold.co/400x480/0b1120/38bdf8?text=Asadbek'" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                                
+                                <!-- Gradient Overlay -->
+                                <div class="absolute inset-0 bg-gradient-to-t from-[#050811]/85 via-transparent to-transparent pointer-events-none"></div>
+
+                                <!-- Upload Trigger Button -->
+                                <label for="photo-upload" class="cursor-pointer absolute bottom-3 left-3 right-3 py-2.5 px-4 rounded-xl bg-[#050811]/80 hover:bg-[#38bdf8] text-white hover:text-[#050811] border border-[#38bdf8]/40 backdrop-blur-md text-sm font-semibold flex items-center justify-center gap-2 transition-all shadow-lg">
+                                    <i class="fa-solid fa-camera"></i>
+                                    <span id="upload-label-text">Rasm yuklash / almashtirish</span>
+                                </label>
+                                <input id="photo-upload" type="file" accept="image/*" class="hidden">
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-4 text-center">
+                        O'z rasmingizni qo'yish uchun yuqoridagi tugmani bosing
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Me Section -->
+        <section id="men-haqimda" class="py-20 px-4 sm:px-6">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-14">
+                    <span class="text-cyan-500 font-semibold text-sm uppercase tracking-wider">Tanishuv</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-bold mt-1 text-slate-900 dark:text-white">Men haqimda</h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 card-glass rounded-2xl p-6 sm:p-8 shadow-lg space-y-4 text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed">
+                        <p>
+                            Salom! Mening ismim <strong class="text-slate-900 dark:text-white">Asadbek Husanboyev</strong>, 13 yoshdaman va hozirda 7-sinfda o'qiyman. Yosh bo'lishimga qaramay, axborot texnologiyalari va veb-dasturlash olamiga katta qiziqish bilan kirib kelganman.
+                        </p>
+                        <p>
+                            Hozirda <span class="text-cyan-600 dark:text-cyan-400 font-medium">HTML, CSS, JavaScript</span> texnologiyalarini chuqur o'rganmoqdaman hamda o'z loyihalarimni <span class="text-cyan-600 dark:text-cyan-400 font-medium">GitHub</span> va <span class="text-cyan-600 dark:text-cyan-400 font-medium">Netlify</span> orqali internetga joylab boraman. Shuningdek, klaviaturada tez yozish (Speed Typing) bo'yicha shaxsiy rekordim Monkeytype platformasida <strong class="text-cyan-600 dark:text-cyan-400">342 WPM</strong> ga yetgan!
+                        </p>
+                    </div>
+
+                    <!-- Stat Cards -->
+                    <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-4">
+                        <div class="card-glass rounded-2xl p-5 flex items-center gap-4 hover:border-cyan-500/40 transition-all">
+                            <div class="w-12 h-12 rounded-xl bg-cyan-500/15 text-cyan-500 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-user-astronaut"></i>
+                            </div>
+                            <div>
+                                <div class="font-heading text-2xl font-bold text-slate-900 dark:text-white">13 yosh</div>
+                                <div class="text-sm text-slate-500 dark:text-slate-400">7-sinf o'quvchisi</div>
+                            </div>
+                        </div>
+                        <div class="card-glass rounded-2xl p-5 flex items-center gap-4 hover:border-cyan-500/40 transition-all">
+                            <div class="w-12 h-12 rounded-xl bg-blue-500/15 text-blue-500 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-keyboard"></i>
+                            </div>
+                            <div>
+                                <div class="font-heading text-2xl font-bold text-slate-900 dark:text-white">342 WPM</div>
+                                <div class="text-sm text-slate-500 dark:text-slate-400">Monkeytype rekordi</div>
+                            </div>
+                        </div>
+                        <div class="card-glass rounded-2xl p-5 flex items-center gap-4 hover:border-cyan-500/40 transition-all">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-code"></i>
+                            </div>
+                            <div>
+                                <div class="font-heading text-2xl font-bold text-slate-900 dark:text-white">10+ loyiha</div>
+                                <div class="text-sm text-slate-500 dark:text-slate-400">Amaliy veb-ishlanmalar</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="konikmalar" class="py-20 px-4 sm:px-6 bg-slate-100/70 dark:bg-slate-900/40">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-14">
+                    <span class="text-cyan-500 font-semibold text-sm uppercase tracking-wider">Texnologiyalar</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-bold mt-1 text-slate-900 dark:text-white">Ko'nikmalarim</h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <!-- HTML5 -->
+                    <div class="card-glass rounded-2xl p-6 hover:-translate-y-1 hover:border-cyan-500/40 transition-all group">
+                        <div class="w-12 h-12 rounded-xl bg-orange-500/15 text-orange-500 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
+                            <i class="fa-brands fa-html5"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white">HTML5</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Semantik tuzilma va qulay sahifa arxitekturasi.</p>
+                    </div>
+                    <!-- CSS3 -->
+                    <div class="card-glass rounded-2xl p-6 hover:-translate-y-1 hover:border-cyan-500/40 transition-all group">
+                        <div class="w-12 h-12 rounded-xl bg-blue-500/15 text-blue-500 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
+                            <i class="fa-brands fa-css3-alt"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white">CSS3</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Flexbox, Grid, animatsiyalar va moslashuvchan dizayn.</p>
+                    </div>
+                    <!-- JavaScript -->
+                    <div class="card-glass rounded-2xl p-6 hover:-translate-y-1 hover:border-cyan-500/40 transition-all group">
+                        <div class="w-12 h-12 rounded-xl bg-yellow-500/15 text-yellow-500 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
+                            <i class="fa-brands fa-js"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white">JavaScript</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">DOM manipulyatsiyasi, API bilan ishlash va OOP.</p>
+                    </div>
+                    <!-- Git & GitHub -->
+                    <div class="card-glass rounded-2xl p-6 hover:-translate-y-1 hover:border-cyan-500/40 transition-all group">
+                        <div class="w-12 h-12 rounded-xl bg-slate-500/15 text-slate-700 dark:text-slate-200 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
+                            <i class="fa-brands fa-github"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white">Git &amp; GitHub</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Kod versiyalarini boshqarish va loyihalarni saqlash.</p>
+                    </div>
+                    <!-- Netlify -->
+                    <div class="card-glass rounded-2xl p-6 hover:-translate-y-1 hover:border-cyan-500/40 transition-all group">
+                        <div class="w-12 h-12 rounded-xl bg-teal-500/15 text-teal-500 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white">Netlify</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Saytlarni tezkor joylash (Deploy) va boshqarish.</p>
+                    </div>
+                    <!-- Video Editing -->
+                    <div class="card-glass rounded-2xl p-6 hover:-translate-y-1 hover:border-cyan-500/40 transition-all group">
+                        <div class="w-12 h-12 rounded-xl bg-purple-500/15 text-purple-500 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-film"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white">Video Montaj</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">CapCut va Canva yordamida kreativ kontent tayyorlash.</p>
+                    </div>
+                    <!-- Speed Typing -->
+                    <div class="card-glass rounded-2xl p-6 hover:-translate-y-1 hover:border-cyan-500/40 transition-all group sm:col-span-2 lg:col-span-2">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 shrink-0 rounded-xl bg-cyan-500/15 text-cyan-500 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                                <i class="fa-solid fa-bolt"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-heading font-bold text-lg text-slate-900 dark:text-white">Tez yozish (Speed Typing)</h3>
+                                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Monkeytype platformasida shaxsiy rekord — 342 WPM. Bu kod yozish tezligi va samaradorligini oshiradi.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="loyihalar" class="py-20 px-4 sm:px-6">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-10">
+                    <span class="text-cyan-500 font-semibold text-sm uppercase tracking-wider">Portfolio</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-bold mt-1 text-slate-900 dark:text-white">Mening loyihalarim</h2>
+                </div>
+
+                <!-- Filter Buttons -->
+                <div class="flex flex-wrap justify-center gap-2 mb-12">
+                    <button class="filter-btn active px-5 py-2 rounded-xl text-sm font-semibold bg-cyan-500 text-white transition-all" data-filter="all">Barchasi</button>
+                    <button class="filter-btn px-5 py-2 rounded-xl text-sm font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-cyan-500/20 transition-all" data-filter="web">Veb-saytlar</button>
+                    <button class="filter-btn px-5 py-2 rounded-xl text-sm font-semibold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-cyan-500/20 transition-all" data-filter="js">JavaScript / O'yin</button>
+                </div>
+
+                <!-- Projects Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Project 1 -->
+                    <article class="project-card card-glass rounded-2xl overflow-hidden shadow-lg hover:-translate-y-1 transition-all flex flex-col" data-category="web">
+                        <div class="h-48 bg-gradient-to-br from-indigo-600 via-blue-600 to-cyan-500 flex items-center justify-center relative overflow-hidden">
+                            <i class="fa-solid fa-clapperboard text-6xl text-white/90 drop-shadow-lg"></i>
+                            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-black/30 backdrop-blur-md text-white text-xs font-medium">API</span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col">
+                            <h3 class="font-heading text-xl font-bold text-slate-900 dark:text-white">Kino Qidirish Sayti (OMDb API)</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 flex-1">
+                                Real vaqtda filmlar va seriallarni qidirish, ularning reytingi hamda qisqacha ma'lumotlarini ko'rish imkonini beruvchi frontend veb-ilova.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mt-4">
+                                <span class="px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 text-xs font-medium">HTML</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 text-xs font-medium">CSS</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 text-xs font-medium">JavaScript</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 text-xs font-medium">OMDb API</span>
+                            </div>
+                            <div class="flex gap-3 mt-6">
+                                <a href="#boglanish" class="flex-1 text-center py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-white text-sm font-semibold hover:bg-slate-300 dark:hover:bg-slate-700 transition-colors">
+                                    <i class="fa-brands fa-github mr-1.5"></i>GitHub
+                                </a>
+                                <a href="#boglanish" class="flex-1 text-center py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white text-sm font-semibold hover:opacity-90 transition-opacity">
+                                    <i class="fa-solid fa-arrow-up-right-from-square mr-1.5"></i>Live Demo
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 2 -->
+                    <article class="project-card card-glass rounded-2xl overflow-hidden shadow-lg hover:-translate-y-1 transition-all flex flex-col" data-category="web">
+                        <div class="h-48 bg-gradient-to-br from-slate-900 via-cyan-800 to-teal-500 flex items-center justify-center relative overflow-hidden">
+                            <i class="fa-solid fa-car-side text-6xl text-white/90 drop-shadow-lg"></i>
+                            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-black/30 backdrop-blur-md text-white text-xs font-medium">Netlify</span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col">
+                            <h3 class="font-heading text-xl font-bold text-slate-900 dark:text-white">Avtomobil Karuseli</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 flex-1">
+                                Avtomatik aylanish (autoplay), oldinga/orqaga tugmalari va nuqtali indikatorlarga ega ko'p rasmli zamonaviy karusel loyihasi.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mt-4">
+                                <span class="px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 text-xs font-medium">HTML</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 text-xs font-medium">CSS</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 text-xs font-medium">DOM JS</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 text-xs font-medium">Netlify</span>
+                            </div>
+                            <div class="flex gap-3 mt-6">
+                                <a href="#boglanish" class="flex-1 text-center py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-white text-sm font-semibold hover:bg-slate-300 dark:hover:bg-slate-700 transition-colors">
+                                    <i class="fa-brands fa-github mr-1.5"></i>GitHub
+                                </a>
+                                <a href="#boglanish" class="flex-1 text-center py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white text-sm font-semibold hover:opacity-90 transition-opacity">
+                                    <i class="fa-solid fa-arrow-up-right-from-square mr-1.5"></i>Live Demo
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 3 -->
+                    <article class="project-card card-glass rounded-2xl overflow-hidden shadow-lg hover:-translate-y-1 transition-all flex flex-col" data-category="js">
+                        <div class="h-48 bg-gradient-to-br from-purple-700 via-fuchsia-600 to-pink-500 flex items-center justify-center relative overflow-hidden">
+                            <i class="fa-solid fa-cube text-6xl text-white/90 drop-shadow-lg"></i>
+                            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-black/30 backdrop-blur-md text-white text-xs font-medium">3D / O'yin</span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col">
+                            <h3 class="font-heading text-xl font-bold text-slate-900 dark:text-white">3D Simulyatsiya &amp; Veb O'yinlar</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 flex-1">
+                                Brauzerda to'g'ridan-to'g'ri ishlaydigan, JavaScript yordamida yaratilgan interaktiv 2D va 3D o'yin prototiplari.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mt-4">
+                                <span class="px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 text-xs font-medium">JavaScript</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 text-xs font-medium">Canvas</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 text-xs font-medium">3D</span>
+                            </div>
+                            <div class="flex gap-3 mt-6">
+                                <a href="#boglanish" class="flex-1 text-center py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-white text-sm font-semibold hover:bg-slate-300 dark:hover:bg-slate-700 transition-colors">
+                                    <i class="fa-brands fa-github mr-1.5"></i>GitHub
+                                </a>
+                                <a href="#boglanish" class="flex-1 text-center py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white text-sm font-semibold hover:opacity-90 transition-opacity">
+                                    <i class="fa-solid fa-arrow-up-right-from-square mr-1.5"></i>Live Demo
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 4 -->
+                    <article class="project-card card-glass rounded-2xl overflow-hidden shadow-lg hover:-translate-y-1 transition-all flex flex-col" data-category="js">
+                        <div class="h-48 bg-gradient-to-br from-emerald-700 via-emerald-500 to-cyan-500 flex items-center justify-center relative overflow-hidden">
+                            <i class="fa-solid fa-book-open text-6xl text-white/90 drop-shadow-lg"></i>
+                            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-black/30 backdrop-blur-md text-white text-xs font-medium">OOP</span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col">
+                            <h3 class="font-heading text-xl font-bold text-slate-900 dark:text-white">OOP Adabiyot Loyihasi</h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 flex-1">
+                                Mashhur kitoblar va mualliflar ma'lumotlarini JavaScript obyektga yo'naltirilgan dasturlash (OOP) yordamida boshqaruvchi loyiha.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mt-4">
+                                <span class="px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 text-xs font-medium">JavaScript</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 text-xs font-medium">OOP</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 text-xs font-medium">Classes</span>
+                            </div>
+                            <div class="flex gap-3 mt-6">
+                                <a href="#boglanish" class="flex-1 text-center py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-white text-sm font-semibold hover:bg-slate-300 dark:hover:bg-slate-700 transition-colors">
+                                    <i class="fa-brands fa-github mr-1.5"></i>GitHub
+                                </a>
+                                <a href="#boglanish" class="flex-1 text-center py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white text-sm font-semibold hover:opacity-90 transition-opacity">
+                                    <i class="fa-solid fa-arrow-up-right-from-square mr-1.5"></i>Live Demo
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="boglanish" class="py-20 px-4 sm:px-6 bg-slate-100/70 dark:bg-slate-900/40">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-14">
+                    <span class="text-cyan-500 font-semibold text-sm uppercase tracking-wider">Aloqa</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-bold mt-1 text-slate-900 dark:text-white">Men bilan bog'laning</h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    <!-- Contact Info Cards -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <a href="https://t.me/" target="_blank" rel="noopener noreferrer" class="card-glass rounded-2xl p-5 flex items-center gap-4 hover:border-cyan-500/40 transition-all">
+                            <div class="w-12 h-12 rounded-xl bg-sky-500/15 text-sky-500 flex items-center justify-center text-2xl">
+                                <i class="fa-brands fa-telegram"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm text-slate-500 dark:text-slate-400">Telegram</div>
+                                <div class="font-semibold text-slate-900 dark:text-white">@asadbek_dev</div>
+                            </div>
+                        </a>
+                        <a href="mailto:asadbek@example.com" class="card-glass rounded-2xl p-5 flex items-center gap-4 hover:border-cyan-500/40 transition-all">
+                            <div class="w-12 h-12 rounded-xl bg-rose-500/15 text-rose-500 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm text-slate-500 dark:text-slate-400">Elektron pochta</div>
+                                <div class="font-semibold text-slate-900 dark:text-white">asadbek@example.com</div>
+                            </div>
+                        </a>
+                        <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="card-glass rounded-2xl p-5 flex items-center gap-4 hover:border-cyan-500/40 transition-all">
+                            <div class="w-12 h-12 rounded-xl bg-slate-500/15 text-slate-700 dark:text-slate-200 flex items-center justify-center text-2xl">
+                                <i class="fa-brands fa-github"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm text-slate-500 dark:text-slate-400">GitHub</div>
+                                <div class="font-semibold text-slate-900 dark:text-white">github.com/asadbek-dev</div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <form id="contact-form" class="lg:col-span-7 card-glass rounded-2xl p-6 sm:p-8 shadow-lg space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Ismingiz</label>
+                                <input id="name" type="text" required placeholder="Ismingizni kiriting" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-950/70 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500 transition-colors">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Email yoki Telegram</label>
+                                <input id="email" type="text" required placeholder="@username yoki email" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-950/70 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500 transition-colors">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Xabaringiz</label>
+                            <textarea id="message" rows="4" required placeholder="Xabaringizni shu yerga yozing..." class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-950/70 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500 transition-colors resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 transition-all">
+                            <i class="fa-regular fa-paper-plane mr-2"></i>Xabarni yuborish
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-8 px-4 border-t border-slate-200 dark:border-slate-800 text-center text-sm text-slate-500 dark:text-slate-400">
+        <p>© 2026 Asadbek Husanboyev. Barcha huquqlar himoyalangan.</p>
+    </footer>
+
+    <!-- Success Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 translate-y-24 opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-3 px-5 py-3.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-2xl border border-cyan-500/30">
+        <i class="fa-solid fa-circle-check text-emerald-500 text-xl"></i>
+        <span class="font-medium text-sm">Xabaringiz muvaffaqiyatli yuborildi! Rahmat.</span>
+    </div>
+
+    <script>
+        // Theme Toggle (Dark/Light Mode)
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const html = document.documentElement;
+
+        function updateThemeIcon() {
+            if (html.classList.contains('dark')) {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+            } else {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+            }
+        }
+
+        themeToggle.addEventListener('click', () => {
+            html.classList.toggle('dark');
+            localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+            updateThemeIcon();
+        });
+
+        // Load saved theme or default to dark
+        if (localStorage.getItem('theme') === 'light') {
+            html.classList.remove('dark');
+        }
+        updateThemeIcon();
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Project Filtering
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update button styles
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-cyan-500', 'text-white');
+                    b.classList.add('bg-slate-200/80', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+                });
+                btn.classList.add('bg-cyan-500', 'text-white');
+                btn.classList.remove('bg-slate-200/80', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+
+                const filter = btn.getAttribute('data-filter');
+                projectCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Contact Form Submit with Toast Notification
+        const contactForm = document.getElementById('contact-form');
+        const toast = document.getElementById('toast');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+            contactForm.reset();
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
+            }, 3500);
+        });
+
+        // Profile Photo Upload Preview (Saved in localStorage)
+        const photoUpload = document.getElementById('photo-upload');
+        const profilePreview = document.getElementById('profile-preview');
+        const uploadLabelText = document.getElementById('upload-label-text');
+
+        // Load previously uploaded photo if available
+        try {
+            const savedPhoto = localStorage.getItem('asadbek_profile_photo');
+            if (savedPhoto) {
+                profilePreview.src = savedPhoto;
+            }
+        } catch (err) {
+            console.warn('Saqlangan rasmni yuklashda xatolik:', err);
+        }
+
+        photoUpload.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const dataUrl = event.target.result;
+                profilePreview.src = dataUrl;
+                uploadLabelText.textContent = 'Rasmni almashtirish';
+                try {
+                    localStorage.setItem('asadbek_profile_photo', dataUrl);
+                } catch (err) {
+                    console.warn('Rasm hajmi katta bo‘lgani uchun brauzerda saqlanmadi:', err);
+                }
+            };
+            reader.readAsDataURL(file);
+        });
+    </script>
+</body>
+</html>
